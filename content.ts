@@ -309,7 +309,7 @@ export const projects: Project[] = [
       "Eine Webplattform und eine Telegram Mini App, um spielerisch Programmieraufgaben in Python und JavaScript zu lösen.",
     ),
     status: t("Demo mavjud", "Demo available", "Demo verfügbar"),
-    demo: "https://ziyocode-arcane.vercel.app/",
+    demo: "https://arcade.hojiakbargofurov.uz/",
     tags: ["Python", "JavaScript", "Telegram Mini App"],
     goal: t(
       "Dasturlashni endi o‘rganayotganlar uchun muntazam mashq qilishni qiziqarli qilish. Har bir masala bitta tushunchani kodda sinab ko‘rish uchun imkoniyat beradi.",

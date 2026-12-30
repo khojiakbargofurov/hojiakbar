@@ -197,7 +197,7 @@ try {
     await page.waitForSelector(".study");
     assert.equal(
       await page.locator(".study .solid").getAttribute("href"),
-      "https://ziyocode-arcane.vercel.app/",
+      "https://arcade.hojiakbargofurov.uz/",
     );
     await page.waitForSelector("html[data-theme=light]");
     await theme();
