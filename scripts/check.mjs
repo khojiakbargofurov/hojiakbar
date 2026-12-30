@@ -2,9 +2,10 @@ import { chromium } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 import assert from "node:assert/strict";
 import { mkdir, readFile } from "node:fs/promises";
-import { cv, extraMotion } from "../content.ts";
+import { cv, extraMotion, languages } from "../content.ts";
 
 const url = process.env.TEST_URL || "http://localhost:3000";
+const canonicalOrigin = "https://hojiakbargofurov.uz";
 await mkdir("screenshots", { recursive: true });
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const errors = [];
@@ -114,16 +115,18 @@ try {
   const sitemap = await (await context.request.get("/sitemap.xml")).text();
   const paths = Array.from(
     sitemap.matchAll(/<loc>(.+?)<\/loc>/g),
-    (m) => new URL(m[1]).pathname,
+    (m) => {
+      const location = new URL(m[1]);
+      assert.equal(location.origin, canonicalOrigin);
+      return location.pathname;
+    },
   );
   assert.ok(paths.includes("/projects/prufung"));
   assert.ok(paths.includes("/en/projects/prufung"));
   assert.ok(paths.includes("/de/projects/prufung"));
   assert.ok(paths.includes("/de"));
-  assert.match(
-    await (await context.request.get("/robots.txt")).text(),
-    /sitemap.xml/,
-  );
+  const robots = await (await context.request.get("/robots.txt")).text();
+  assert.ok(robots.split(/\r?\n/).includes(`Sitemap: ${canonicalOrigin}/sitemap.xml`));
   await checkEffects();
   for (const [width, height] of [
     [1440, 900],
@@ -249,13 +252,19 @@ try {
       const lang = path.match(/^\/(de|en)(?:\/|$)/)?.[1] ?? "uz";
       assert.equal(await page.locator("html").getAttribute("lang"), lang);
       const slug = path.replace(/^\/(de|en)(?=\/|$)/, "");
-      const alternate = await page
-        .locator('link[hreflang="de"]')
-        .getAttribute("href");
-      assert.equal(
-        new URL(alternate).pathname,
-        "/de" + (slug === "/" ? "" : slug),
-      );
+      const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+      const ogUrl = await page.locator('meta[property="og:url"]').getAttribute("content");
+      for (const href of [canonical, ogUrl]) {
+        assert.equal(new URL(href).href, canonicalOrigin + path);
+      }
+      for (const language of languages) {
+        const alternate = await page
+          .locator(`link[hreflang="${language}"]`)
+          .getAttribute("href");
+        const prefix = language === "uz" ? "" : "/" + language;
+        const target = prefix + (slug === "/" ? "" : slug) || "/";
+        assert.equal(new URL(alternate).href, canonicalOrigin + target);
+      }
       if (path === "/de") await capture(width + "-de");
       if (!slug || slug === "/") {
         const button = page.locator("#about a[download]");

@@ -1,5 +1,5 @@
 import { languages, posts, projects, type Language } from "@/content";
-export const base = new URL(process.env.SITE_URL || "http://localhost:3000");
+export { base } from "./site.mjs";
 export const urlFor = (lang: Language, slug = "") =>
   (lang === "uz" ? "" : "/" + lang) + slug || "/";
 export const slugs = [

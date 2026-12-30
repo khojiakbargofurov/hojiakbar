@@ -93,7 +93,9 @@ Mavzu kalitlari `ai`, `coding`, `robotics` va `growth`. Kartalar, filtrlar, maqo
 
 ## SEO va tekshiruvlar
 
-Domen tasdiqlangach, build oldidan `.env.local` faylida `SITE_URL` qiymatini saytning to‘liq HTTPS manziliga sozlang. U canonical, Open Graph, [sitemap.xml](http://localhost:3000/sitemap.xml) va [robots.txt](http://localhost:3000/robots.txt) uchun ishlatiladi. Standart qiymat `http://localhost:3000`.
+Asosiy manzil [https://hojiakbargofurov.uz](https://hojiakbargofurov.uz). Vercel Production muhitida `SITE_URL=https://hojiakbargofurov.uz` bo‘lishi kerak. Qiymat berilmasa, [site.mjs](./site.mjs) shu manzilni ishlatadi. Domen o‘zgarsa, ikkala joyni yangilab, saytni qayta build qiling.
+
+Canonical, hreflang, Open Graph, [sitemap.xml](https://hojiakbargofurov.uz/sitemap.xml) va [robots.txt](https://hojiakbargofurov.uz/robots.txt) shu manzilga bog‘langan. Ikkala eski `vercel.app` manzilini Next.js, `www` manzilini esa Vercel asosiy domenga 308 bilan yo‘naltiradi.
 
 Lokal server ishlab turganda, Google Chrome o‘rnatilgan kompyuterda ikkinchi terminaldan `npm test` buyrug‘ini bajaring. Playwright 1440 × 900, 768 × 1024 va 390 × 844 ekranlarda sahifalar, til, mavzu, ichki navigatsiya, blog filtri, klaviatura, reduced motion va konsolni tekshiradi. Axe asosiy sahifalarda accessibility bo‘yicha avtomatik sinov o‘tkazadi. Boshqa port uchun `TEST_URL=http://localhost:3001 npm test` ishlating. Sinovlar boshlang‘ich loyiha nomlari va tartibiga bog‘langan, ular o‘zgarsa `scripts/check.mjs` ni ham moslang.
 
