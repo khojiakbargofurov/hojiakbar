@@ -9,7 +9,14 @@ import {
   Sun,
   X,
 } from "lucide-react";
-import { labels, nav, profile, type Language } from "@/content";
+import {
+  labels,
+  nav,
+  profile,
+  languages,
+  languageSettings,
+  type Language,
+} from "@/content";
 import { urlFor } from "@/routes";
 
 export function Logo() {
@@ -125,14 +132,14 @@ export function Header({
             </button>
             {popup === "lang" && (
               <div className="options">
-                {(["uz", "en"] as const).map((l) => (
+                {languages.map((l) => (
                   <a
                     key={l}
                     lang={l}
                     href={urlFor(l, slug) + hash}
                     onClick={() => setPopup(null)}
                   >
-                    {l === "uz" ? "O‘zbekcha" : "English"}
+                    {languageSettings[l].name}
                     {l === lang && <Check size={15} />}
                   </a>
                 ))}

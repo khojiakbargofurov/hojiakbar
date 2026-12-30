@@ -229,8 +229,12 @@ export function Home({ lang }: Props) {
                     target={type === "Email" ? undefined : "_blank"}
                     rel="noopener noreferrer"
                   >
-                    {type}
-                    <ArrowUpRight size={18} />
+                    {type === "Email" ? labels.email[lang] : type}
+                    {type === "Email" ? (
+                      <Mail size={18} />
+                    ) : (
+                      <ArrowUpRight size={18} />
+                    )}
                   </a>
                 ))}
             </div>

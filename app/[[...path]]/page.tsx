@@ -1,7 +1,7 @@
 import { type Metadata } from "next";
 import { notFound } from "next/navigation";
-import { base, route, languages, slugs, urlFor, type Params } from "@/routes";
-import { profile } from "@/content";
+import { base, route, slugs, urlFor, type Params } from "@/routes";
+import { languages, languageSettings, profile } from "@/content";
 import { Home, CaseStudy, Article, Footer } from "@/components/sections";
 
 export function generateStaticParams() {
@@ -28,14 +28,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     icons: { icon: "/icon.svg" },
     alternates: {
       canonical: url,
-      languages: { uz: urlFor("uz", slug), en: urlFor("en", slug) },
+      languages: Object.fromEntries(languages.map((l) => [l, urlFor(l, slug)])),
     },
     openGraph: {
       title,
       description,
       url,
       siteName: name,
-      locale: lang === "uz" ? "uz_UZ" : "en_US",
+      locale: languageSettings[lang].locale,
       type: post ? "article" : "website",
       images: [
         project?.image.endsWith(".webp") ? project.image : profile.portrait,

@@ -2,7 +2,7 @@
 
 Hojiakbar G‘ofurovning shaxsiy portfoliosi.
 
-Next.js App Router, TypeScript va oddiy CSS. Shriftlar lokal paketlardan yuklanadi. Sayt bazasiz ishlaydi. Har ikki tildagi sahifalar build paytida tayyorlanadi.
+Next.js App Router, TypeScript va oddiy CSS. Shriftlar lokal paketlardan yuklanadi. Sayt bazasiz ishlaydi. Uchala tildagi sahifalar build paytida tayyorlanadi.
 
 ## Lokal ishga tushirish
 
@@ -13,7 +13,7 @@ npm ci
 npm run dev -- --hostname localhost
 ```
 
-[O‘zbekcha sahifa](http://localhost:3000/) yoki [inglizcha sahifa](http://localhost:3000/en)ni oching. Serverni to‘xtatish uchun terminalda Ctrl+C bosing.
+Saytni [o‘zbekcha](http://localhost:3000/), [inglizcha](http://localhost:3000/en) yoki [nemischa](http://localhost:3000/de) oching. Serverni to‘xtatish uchun terminalda Ctrl+C bosing.
 
 Tayyor versiyani lokal tekshirish uchun avval dev serverni to‘xtating, keyin quyidagilarni bajaring.
 
@@ -26,7 +26,7 @@ Bu buyruqlar saytni internetga joylamaydi.
 
 ## Kontentni tahrirlash
 
-[content.ts](./content.ts) faylida matnlarning o‘zbekcha va inglizcha shakllari yonma-yon turadi. Masalan, `t("Dasturlash", "Programming")`. Dev rejimida o‘zgarishlarni saqlash kifoya. Tayyor versiyada qayta build qiling.
+[content.ts](./content.ts) faylida matnlarning o‘zbekcha, inglizcha va nemischa shakllari yonma-yon turadi. Masalan, `t("Dasturlash", "Programming", "Programmierung")`. Dev rejimida o‘zgarishlarni saqlash kifoya. Tayyor versiyada qayta build qiling.
 
 | Kalit | Nima o‘zgaradi |
 | --- | --- |
@@ -57,7 +57,7 @@ Dekorativ yozuv shrift bilan terilgan. Loyiha muqovalari mavzuga oid illyustrats
 
 ### Loyihalar va faoliyat
 
-`projects` dagi yozuvni namuna sifatida nusxalang. Har bir `slug` betakror bo‘lsin. Kichik lotin harflari, raqam va defis ishlating. `image` uchun 3:2 nisbatdagi rasm tanlang. `tags` ga tasdiqlangan texnologiya yoki formatlarni kiriting. `status`, `demo` va `website` ixtiyoriy. Ishlayotgan sayt uchun `website` (masalan, prufung.uz), demo uchun `demo` yozing. `goal` va `example` loyiha sahifasida chiqadi. Manzillar avtomatik yaratiladi, masalan `/projects/ziyo-code` va `/en/projects/ziyo-code`.
+`projects` dagi yozuvni namuna sifatida nusxalang. Har bir `slug` betakror bo‘lsin. Kichik lotin harflari, raqam va defis ishlating. `image` uchun 3:2 nisbatdagi rasm tanlang. `tags` ga tasdiqlangan texnologiya yoki formatlarni kiriting. `status`, `demo` va `website` ixtiyoriy. Ishlayotgan sayt uchun `website` (masalan, prufung.uz), demo uchun `demo` yozing. `goal` va `example` loyiha sahifasida chiqadi. Manzillar avtomatik yaratiladi, masalan `/projects/ziyo-code`, `/en/projects/ziyo-code` va `/de/projects/ziyo-code`.
 
 `timeline` ro‘yxatiga `title` bilan yozuv qo‘shing. Tavsif uchun `detail`, tasdiqlangan sana uchun `date` maydonini to‘ldiring. Ikkalasi ham ixtiyoriy. Ro‘yxat tartibi sahifadagi ketma-ketlikni belgilaydi.
 
@@ -69,11 +69,11 @@ Dekorativ yozuv shrift bilan terilgan. Loyiha muqovalari mavzuga oid illyustrats
 {
   slug: "maqola-manzili",
   topic: "coding",
-  title: t("Sarlavha", "Title"),
-  summary: t("Qisqa mazmun", "Summary"),
+  title: t("Sarlavha", "Title", "Titel"),
+  summary: t("Qisqa mazmun", "Summary", "Zusammenfassung"),
   paragraphs: [
-    t("Birinchi xatboshi", "First paragraph"),
-    t("Ikkinchi xatboshi", "Second paragraph"),
+    t("Birinchi xatboshi", "First paragraph", "Erster Absatz"),
+    t("Ikkinchi xatboshi", "Second paragraph", "Zweiter Absatz"),
   ],
 }
 ```

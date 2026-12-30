@@ -1,4 +1,5 @@
-import { base, languages, slugs, urlFor } from "@/routes";
+import { base, slugs, urlFor } from "@/routes";
+import { languages } from "@/content";
 import type { MetadataRoute } from "next";
 export default function sitemap(): MetadataRoute.Sitemap {
   return languages.flatMap((lang) =>

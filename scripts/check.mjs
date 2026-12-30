@@ -64,6 +64,8 @@ try {
   );
   assert.ok(paths.includes("/projects/prufung"));
   assert.ok(paths.includes("/en/projects/prufung"));
+  assert.ok(paths.includes("/de/projects/prufung"));
+  assert.ok(paths.includes("/de"));
   assert.match(
     await (await context.request.get("/robots.txt")).text(),
     /sitemap.xml/,
@@ -132,6 +134,16 @@ try {
     if (width !== 768) await capture(width + "-project");
     await click(".next");
     await page.waitForURL("**/en/projects/prufung");
+    await click(".lang");
+    await click('.options [lang="de"]');
+    await page.waitForURL("**/de/projects/prufung");
+    assert.match(
+      await page.locator(".study .solid").innerText(),
+      /Website öffnen/,
+    );
+    await click(".lang");
+    await click('.options [lang="en"]');
+    await page.waitForURL("**/en/projects/prufung");
     await click(".next");
     await page.waitForURL("**/en/projects/ziyokids");
     await click(".back");
@@ -145,6 +157,15 @@ try {
     assert.match(await page.locator(".results").innerText(), /Programming/);
     await click(".buttons a[href='#contact']");
     assert.equal(new URL(page.url()).hash, "#contact");
+    await click(".lang");
+    await click('.options [lang="de"]');
+    await page.waitForURL("**/de#contact");
+    await page.waitForSelector("#contact a[href^='mailto:']");
+    assert.match(await page.locator("#contact").innerText(), /E-Mail/);
+    await page.mouse.move(0, 0);
+    await page
+      .locator("#contact")
+      .screenshot({ path: "screenshots/" + width + "-contact.png" });
     for (const path of paths) {
       await visit(path);
       await checkSize();
@@ -158,10 +179,27 @@ try {
           await scan();
         }
       }
+      const lang = path.match(/^\/(de|en)(?:\/|$)/)?.[1] ?? "uz";
+      assert.equal(await page.locator("html").getAttribute("lang"), lang);
+      const slug = path.replace(/^\/(de|en)(?=\/|$)/, "");
+      const alternate = await page
+        .locator('link[hreflang="de"]')
+        .getAttribute("href");
       assert.equal(
-        await page.locator("html").getAttribute("lang"),
-        path.startsWith("/en") ? "en" : "uz",
+        new URL(alternate).pathname,
+        "/de" + (slug === "/" ? "" : slug),
       );
+      if (path === "/de") await capture(width + "-de");
+      if (!slug || slug === "/") {
+        for (const href of [
+          "mailto:khojiakbar.info@gmail.com",
+          "https://github.com/khojiakbargofurov",
+        ]) {
+          await page
+            .locator('#contact a[href="' + href + '"]')
+            .click({ trial: true });
+        }
+      }
       assert.ok(await page.locator('meta[property="og:title"]').count());
       const broken = await page.locator("a").evaluateAll((as) =>
         as
@@ -175,7 +213,12 @@ try {
           .map((u) => u.href),
       );
       assert.deepEqual(broken, []);
-      if (path === "/projects/ziyo-code" || path === "/en") await scan();
+      if (
+        ["/projects/ziyo-code", "/en", "/de", "/de/projects/prufung"].includes(
+          path,
+        )
+      )
+        await scan();
       await theme();
       await checkSize();
       await theme();
