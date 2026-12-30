@@ -38,6 +38,13 @@ Bu buyruqlar saytni internetga joylamaydi.
 | `certificates` | Sertifikat nomi. Tashkilot va sana ixtiyoriy. |
 | `topics`, `posts` | Blog filtrlari va chop etiladigan maqolalar |
 | `contacts` | Telegram, Instagram, LinkedIn, GitHub va email |
+| `cv`, `jobs`, `education` | Uch tildagi CV, ish tajribasi va ta’lim davrlari |
+
+### CV’ni yangilash
+
+«Men haqimda» bo‘limidagi tugma sahifa tiliga mos PDF’ni yuklaydi. [content.ts](./content.ts) dagi `jobs` va `education` ro‘yxatlari saytda ham, CV’da ham ishlatiladi. Loyihani `slug` bilan tanlasangiz, nomi, texnologiyalari va havolasi `projects` dan olinadi. Faqat CV’da ko‘rsatiladigan loyiha uchun Bog‘cha CRM yozuviga qarang.
+
+Matn yoki kontaktlarni o‘zgartirgach, Node.js 24 va Google Chrome o‘rnatilgan kompyuterda `npm run cv` buyrug‘ini bajaring. [public/cv](./public/cv/) ichidagi uchta faylni ochib ko‘ring. Matn bir sahifaga sig‘masa, uni qisqartiring yoki [scripts/cv.css](./scripts/cv.css) ni moslang. Sayt bilan birga yangilangan PDF’larni ham saqlang. Asl shaxsiy CV’ni `public` ichiga joylamang.
 
 ### Portretni yangilash
 
@@ -79,6 +86,10 @@ Dekorativ yozuv shrift bilan terilgan. Loyiha muqovalari mavzuga oid illyustrats
 ```
 
 Mavzu kalitlari `ai`, `coding`, `robotics` va `growth`. Kartalar, filtrlar, maqola sahifalari va sitemap avtomatik yangilanadi.
+
+## Animatsiyalarni solishtirish
+
+[Yangi effektli sahifa](http://localhost:3000/) va [avvalgi ko‘rinish](http://localhost:3000/?effects=off) ni ikkita oynada oching. Kursorni portret atrofida va loyiha kartalari ustida harakatlantiring, keyin rang rejimini almashtiring. `?effects=off` faqat shu sahifaga ta’sir qiladi. Uchala yangi effektni butun saytda o‘chirish uchun `content.ts` ichidagi `extraMotion` qiymatini `false` qiling. Oldingi animatsiyalar saqlanadi.
 
 ## SEO va tekshiruvlar
 

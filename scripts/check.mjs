@@ -1,7 +1,8 @@
 import { chromium } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 import assert from "node:assert/strict";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
+import { cv, extraMotion } from "../content.ts";
 
 const url = process.env.TEST_URL || "http://localhost:3000";
 await mkdir("screenshots", { recursive: true });
@@ -57,6 +58,59 @@ try {
   }
   const click = (s) => page.locator(s).first().click();
   const theme = () => click(".theme");
+  async function checkEffects() {
+    const position = () =>
+      page
+        .locator(".portrait")
+        .evaluate((el) => el.style.getPropertyValue("--drift-x"));
+    const switchTheme = async (name, animated) => {
+      await theme();
+      await page.waitForSelector(`html[data-theme="${name}"]`);
+      if (animated) {
+        await page.waitForFunction(() =>
+          document
+            .getAnimations()
+            .some((a) => a.animationName === "theme-reveal"),
+        );
+        await page.waitForSelector("html.theme-wipe", { state: "detached" });
+      } else {
+        assert.equal(await page.locator("html.theme-wipe").count(), 0);
+      }
+    };
+    await page.setViewportSize({ width: 1440, height: 900 });
+    for (const path of ["/", "/?effects=off"]) {
+      const enabled = extraMotion && path === "/";
+      await visit(path);
+      await page.waitForSelector(".place time:not(:empty)");
+      await page.mouse.move(1200, 400);
+      if (enabled) await page.waitForSelector('.portrait[style*="--drift-x"]');
+      assert.equal(Boolean(await position()), enabled);
+      await switchTheme("light", enabled);
+      await switchTheme("dark", enabled);
+      const card = page.locator(".project").first();
+      await card.hover();
+      if (enabled) await page.waitForSelector(".project.lit");
+      assert.equal(await page.locator(".project.lit").count(), Number(enabled));
+      await page.mouse.move(0, 0);
+      await page.waitForSelector(".project.lit", { state: "detached" });
+    }
+  }
+  const animation = (selector, pseudo = null) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((el, part) => getComputedStyle(el, part).animationName, pseudo);
+  async function reveal(selector) {
+    await page
+      .locator(selector)
+      .first()
+      .evaluate((el) =>
+        el.scrollIntoView({ behavior: "instant", block: "center" }),
+      );
+    await page.waitForSelector(selector + ".arrived");
+    assert.equal(await animation(selector), "rise");
+    await checkSize();
+  }
   const sitemap = await (await context.request.get("/sitemap.xml")).text();
   const paths = Array.from(
     sitemap.matchAll(/<loc>(.+?)<\/loc>/g),
@@ -70,6 +124,7 @@ try {
     await (await context.request.get("/robots.txt")).text(),
     /sitemap.xml/,
   );
+  await checkEffects();
   for (const [width, height] of [
     [1440, 900],
     [768, 1024],
@@ -79,20 +134,32 @@ try {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await visit("/");
     await page.waitForSelector(".place time:not(:empty)");
+    assert.equal(await animation(".signature"), "sign");
+    assert.equal(await animation(".front .orbit-dot"), "orbit");
+    assert.equal(await animation(".copy h1 span"), "rise");
+    await page
+      .locator(".signature")
+      .evaluate((el) =>
+        Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)),
+      );
     await capture(width);
-    assert.equal(
-      await page
-        .locator(".down svg")
-        .evaluate((e) => getComputedStyle(e).animationName),
-      "nudge",
-    );
+    assert.equal(await animation(".down svg"), "nudge");
+    await reveal(".project:first-child");
+    await reveal(".timeline li:first-child");
+    assert.equal(await animation(".timeline li", "::after"), "trace");
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await page.emulateMedia({ reducedMotion: "reduce" });
-    assert.equal(
-      await page
-        .locator(".down svg")
-        .evaluate((e) => getComputedStyle(e).animationName),
-      "none",
-    );
+    for (const selector of [
+      ".down svg",
+      ".signature",
+      ".front .orbit-dot",
+      ".copy h1 span",
+      ".project",
+      ".timeline li",
+    ]) {
+      assert.equal(await animation(selector), "none");
+    }
+    assert.equal(await animation(".timeline li", "::after"), "none");
     if (width === 1440) await capture("full", true);
     await scan();
     await page.keyboard.press("Tab");
@@ -191,6 +258,27 @@ try {
       );
       if (path === "/de") await capture(width + "-de");
       if (!slug || slug === "/") {
+        const button = page.locator("#about a[download]");
+        assert.equal(await button.getAttribute("href"), cv.file[lang]);
+        assert.ok((await button.textContent()).includes(cv.download[lang]));
+        const [file] = await Promise.all([
+          page.waitForEvent("download"),
+          button.click(),
+        ]);
+        assert.equal(file.suggestedFilename(), cv.file[lang].split("/").pop());
+        const data = await readFile(await file.path());
+        assert.equal(data.subarray(0, 5).toString(), "%PDF-");
+        assert.deepEqual(data, await readFile("public" + cv.file[lang]));
+        assert.ok(
+          (await page.locator(".timeline").innerText()).includes("AI Coding"),
+        );
+        assert.equal(
+          await page
+            .locator(".timeline")
+            .getByText("Najot Ta’lim", { exact: true })
+            .count(),
+          2,
+        );
         for (const href of [
           "mailto:khojiakbar.info@gmail.com",
           "https://github.com/khojiakbargofurov",

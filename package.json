@@ -6,7 +6,8 @@
     "test": "node scripts/check.mjs",
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "cv": "node scripts/cv.mjs"
   },
   "keywords": [],
   "author": "",
@@ -29,5 +30,6 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "typescript": "^7.1.2"
-  }
+  },
+  "type": "module"
 }

@@ -1,3 +1,5 @@
+export const extraMotion = true;
+
 export const languageSettings = {
   uz: { name: "O‘zbekcha", locale: "uz_UZ" },
   en: { name: "English", locale: "en_US" },
@@ -48,9 +50,9 @@ export const profile = {
   ),
   about: [
     t(
-      "Robbit akademiyasida yoshlarga dasturlash va robototexnikani o‘rgataman. Darslarimda kod bilan haqiqiy qurilma o‘rtasidagi bog‘liqlikni ko‘rsatishni yaxshi ko‘raman.",
-      "I teach programming and robotics at Robbit Academy. I love showing students how the code they write can control a physical device.",
-      "An der Robbit Academy unterrichte ich Jugendliche in Programmierung und Robotik. Besonders gerne zeige ich ihnen, wie sie mit ihrem eigenen Code ein Gerät steuern können.",
+      "Najot Ta’limda AI Coding kursidan dars beraman. Robbit Academy’da esa yoshlarga dasturlash va robototexnikani o‘rgataman. Darsda o‘quvchilar yozgan kod robotni qanday harakatga keltirishini ko‘rsataman.",
+      "I teach AI Coding at Najot Ta’lim and programming and robotics at Robbit Academy. I enjoy showing students how the code they write makes a robot move.",
+      "Bei Najot Ta’lim unterrichte ich den Kurs AI Coding, an der Robbit Academy Programmierung und Robotik. Besonders gern zeige ich den Jugendlichen, wie ihr eigener Code einen Roboter in Bewegung setzt.",
     ),
     t(
       "Farg‘onadagi StartupFest musobaqasida men loyiha bilan qatnashdim, o‘quvchilarim esa RoboSumo yo‘nalishida bellashdi. Ikki jamoamiz 3- va 6-o‘rinlarni egalladi.",
@@ -152,8 +154,27 @@ export const skills = [
   },
 ];
 // Public profile and activity: https://uz.linkedin.com/in/khojiakbaruz
-export type Milestone = { title: Text; detail?: Text; date?: string | Text };
-export const timeline: Milestone[] = [
+export type Milestone = {
+  title: Text;
+  detail?: Text;
+  description?: Text;
+  date?: string | Text;
+};
+const najot = t("Najot Ta’lim", "Najot Ta’lim", "Najot Ta’lim");
+const jobs = [
+  {
+    title: najot,
+    date: t(
+      "2026-yil noyabrdan hozirgacha",
+      "November 2026 – Present",
+      "November 2026 – heute",
+    ),
+    detail: t(
+      "AI Coding kursi ustozi",
+      "AI Coding instructor",
+      "Dozent für den Kurs AI Coding",
+    ),
+  },
   {
     title: t("Robbit Academy", "Robbit Academy", "Robbit Academy"),
     date: t(
@@ -162,16 +183,54 @@ export const timeline: Milestone[] = [
       "Dezember 2024 – heute",
     ),
     detail: profile.role,
-  },
-  {
-    title: t("Najot Ta’lim", "Najot Ta’lim", "Najot Ta’lim"),
-    date: t("2026-yil noyabrdan", "Since November 2026", "Seit November 2026"),
-    detail: t(
-      "Dasturlash bo‘yicha ta’lim va kasbiy rivojlanish",
-      "Programming courses and professional development",
-      "Programmierkurse und berufliche Weiterbildung",
+    description: t(
+      "70 dan ortiq o‘quvchiga dasturlash va robototexnikani o‘rgatdim. O‘quvchilarim hududiy musobaqalarda 8 ta medalni qo‘lga kiritdi.",
+      "I taught programming and robotics to more than 70 students. My students won eight medals in regional competitions.",
+      "Ich habe mehr als 70 Schülerinnen und Schüler in Programmierung und Robotik unterrichtet. Sie gewannen acht Medaillen bei regionalen Wettbewerben.",
     ),
   },
+];
+
+const education = [
+  {
+    title: t(
+      "Blitz til markazi",
+      "Blitz Language Centre",
+      "Sprachzentrum Blitz",
+    ),
+    detail: t("Nemis tili kursi", "German language course", "Deutschkurs"),
+    date: t("2026-yil martdan", "Since March 2026", "Seit März 2026"),
+  },
+  {
+    title: t(
+      "Farg‘ona davlat universiteti",
+      "Fergana State University",
+      "Staatliche Universität Fergana",
+    ),
+    detail: t("Mehmonxona boshqaruvi", "Hotel management", "Hotelmanagement"),
+    date: t(
+      "2021-yil sentabr – 2025-yil iyul",
+      "September 2021 – July 2025",
+      "September 2021 – Juli 2025",
+    ),
+  },
+  {
+    title: najot,
+    detail: t(
+      "Frontend dasturlash kursi",
+      "Frontend development course",
+      "Kurs für Frontend-Entwicklung",
+    ),
+    date: t(
+      "2023-yil sentabr – 2024-yil iyul",
+      "September 2023 – July 2024",
+      "September 2023 – Juli 2024",
+    ),
+  },
+];
+
+export const timeline: Milestone[] = [
+  ...jobs,
   {
     title: t("Ziyo Code", "Ziyo Code", "Ziyo Code"),
     detail: t(
@@ -193,14 +252,7 @@ export const timeline: Milestone[] = [
       "Am Standort Fergana habe ich mit Lehrkräften und Lernenden eine Müllsammelaktion organisiert.",
     ),
   },
-  {
-    title: t(
-      "Farg‘ona davlat universiteti",
-      "Fergana State University",
-      "Staatliche Universität Fergana",
-    ),
-    date: "2021–2025",
-  },
+  ...education,
 ];
 
 export const certificates: {
@@ -225,6 +277,11 @@ export const certificates: {
       "Issued March 2025, expired April 2025",
       "Ausgestellt im März 2025, abgelaufen im April 2025",
     ),
+  },
+  {
+    title: "Standard React JS",
+    issuer: "Najot Ta’lim",
+    date: t("2024-yil avgust", "August 2024", "August 2024"),
   },
   { title: "Zertifikat A1", issuer: "Blitz nemis tili markazi" },
 ];
@@ -276,7 +333,7 @@ export const projects: Project[] = [
     ),
     status: t("Ishga tushgan", "Live", "Online"),
     website: "https://prufung.uz/",
-    tags: [t("Veb-ilova", "Web app", "Web-App"), "Goethe", "telc"],
+    tags: ["Next.js", "Express.js", "Node.js", "Tailwind CSS"],
     goal: t(
       "Nemis tilidan sinov imtihoni topshirish uchun sayt izlaganimda, ayrim xizmatlar qimmat, boshqalarida esa testlar kam edi. Shu sababli prufung.uz’ni yaratdim. Unda Goethe A1 va A2 hamda telc B1 va B2 imtihonlariga vaqtni belgilab mashq qilish mumkin.",
       "When I looked for German practice exams, some services were expensive and others offered very few tests. I built prufung.uz so learners could practise under timed conditions for Goethe A1 and A2 and telc B1 and B2.",
@@ -378,6 +435,114 @@ export const projects: Project[] = [
     ),
   },
 ];
+
+export const cv = {
+  file: t(
+    "/cv/Hojiakbar-Gofurov-UZ.pdf",
+    "/cv/Khojiakbar-Gofurov-EN.pdf",
+    "/cv/Khojiakbar-Gofurov-DE.pdf",
+  ),
+  name: t("Hojiakbar G‘ofurov", "Khojiakbar Gofurov", "Khojiakbar Gofurov"),
+  download: t("CV yuklab olish", "Download CV", "Lebenslauf herunterladen"),
+  website: "https://hojiakbargofurov.uz/",
+
+  role: t(
+    "React dasturchisi va IT ustozi",
+    "React frontend developer and IT mentor",
+    "Frontend-Entwickler für React und IT-Mentor",
+  ),
+  workTitle: t("Ish tajribasi", "Work experience", "Berufserfahrung"),
+  jobs,
+  educationTitle: t("Ta’lim", "Education", "Ausbildung"),
+  education,
+  projectsTitle: t(
+    "Tanlangan loyihalar",
+    "Selected projects",
+    "Ausgewählte Projekte",
+  ),
+  projects: [
+    {
+      slug: "prufung",
+      date: t("2026-yil avgust", "August 2026", "August 2026"),
+      description: t(
+        "Goethe va telc imtihonlariga tayyorlanish uchun platforma yaratdim. Unda vaqtni belgilab test yechish va xatolarni tahlil qilish mumkin.",
+        "I built timed practice tests and an error review tool for learners preparing for Goethe and telc German exams.",
+        "Für die Vorbereitung auf Goethe- und telc-Prüfungen entwickelte ich Modelltests mit Zeitlimit und eine Fehleranalyse.",
+      ),
+    },
+    {
+      name: "Bog‘cha CRM",
+      url: "https://bogchacrm.vercel.app/",
+      tags: ["React", "Tailwind CSS", "Firebase"],
+      date: t("2026-yil aprel", "April 2026", "April 2026"),
+      description: t(
+        "Bolalar bog‘chalarida kundalik ma’muriy ishlarni boshqarish uchun veb-ilova yaratdim.",
+        "I developed a web app for kindergartens to manage their day-to-day administrative tasks.",
+        "Ich entwickelte eine Webanwendung für die tägliche Verwaltung von Kindergärten.",
+      ),
+    },
+    {
+      slug: "ziyo-code",
+    },
+  ],
+  skillGroups: [
+    {
+      title: t("Frontend", "Frontend", "Frontend"),
+      items:
+        "HTML5, CSS3, SCSS, JavaScript, React, Next.js, Redux Toolkit, Tailwind CSS, Bootstrap 5, Material UI",
+    },
+    {
+      title: t(
+        "Robototexnika va kod",
+        "Robotics and coding",
+        "Robotik und Code",
+      ),
+      items: "Arduino, Tinkercad, Scratch, Python",
+    },
+    {
+      title: t("AI vositalari", "AI tools", "KI-Werkzeuge"),
+      items: "Codex, Claude, Google Antigravity",
+    },
+    {
+      title: t(
+        "Kasbiy ko‘nikmalar",
+        "Professional skills",
+        "Methodenkompetenz",
+      ),
+      items: t(
+        "Ustozlik, muloqot, muammolarni hal qilish, vaqtni boshqarish, moslashuvchanlik va ijodiy fikrlash",
+        "Mentoring, communication, problem solving, time management, adaptability and creative thinking",
+        "Mentoring, Kommunikation, Problemlösung, Zeitmanagement, Anpassungsfähigkeit und kreatives Denken",
+      ),
+    },
+  ],
+  languagesTitle: t("Tillar", "Languages", "Sprachen"),
+  languages: [
+    t("O‘zbek tili · ona tili", "Uzbek · native", "Usbekisch · Muttersprache"),
+    t("Nemis tili · B1", "German · B1", "Deutsch · B1"),
+    t(
+      "Ingliz tili · o‘rta darajadan quyi",
+      "English · pre-intermediate",
+      "Englisch · erweiterte Grundkenntnisse",
+    ),
+    t(
+      "Rus tili · boshlang‘ich",
+      "Russian · beginner",
+      "Russisch · Grundkenntnisse",
+    ),
+  ],
+  credentials: [
+    "telc Deutsch B1 · 15.12.2026",
+    "SMM AI Savodxon · AloqaBank · 01.2026",
+    t(
+      "Osnova Figma Praktikum · kurs, 2025",
+      "Osnova Figma Praktikum · course, 2025",
+      "Osnova Figma Praktikum · Kurs, 2025",
+    ),
+    "Standard React JS · Najot Ta’lim · 08.2024",
+  ],
+};
+
 export const topics = {
   ai: aiLabel,
   coding: t("Dasturlash", "Programming", "Programmierung"),

@@ -1,9 +1,52 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import { topics, posts, labels, profile, type Language } from "@/content";
 import { urlFor } from "@/routes";
+import { attachPointerEffects } from "./effects";
+
+export function HomeSections({ children }: { children: ReactNode }) {
+  const wrap = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (wrap.current) return attachPointerEffects(wrap.current);
+  }, []);
+  useEffect(() => {
+    const root = wrap.current;
+    if (!root || !("IntersectionObserver" in window)) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        if (reduced.matches || target.matches(":focus-within")) continue;
+        target.classList.add("arrived");
+      }
+    });
+    // Leave the initial viewport and deep links untouched. Content is visible
+    // by default, including when scripting or motion is disabled.
+    root
+      .querySelectorAll(
+        ".bio, .skills, #projects h2, .project, #activity h2, .timeline li, .certificates, #blog, .contact",
+      )
+      .forEach((item) => {
+        if (item.getBoundingClientRect().top >= window.innerHeight)
+          observer.observe(item);
+      });
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div
+      className="wrap"
+      ref={wrap}
+      onFocusCapture={(event) => {
+        event.target.closest(".arrived")?.classList.remove("arrived");
+      }}
+    >
+      {children}
+    </div>
+  );
+}
 
 export function Clock() {
   const [time, setTime] = useState("");

@@ -18,6 +18,7 @@ import {
   type Language,
 } from "@/content";
 import { urlFor } from "@/routes";
+import { changeTheme } from "./effects";
 
 export function Logo() {
   return (
@@ -149,8 +150,8 @@ export function Header({
           <button
             className="icon theme"
             aria-label={labels.theme[lang]}
-            onClick={() => {
-              toggleTheme();
+            onClick={(event) => {
+              changeTheme(event.currentTarget, toggleTheme);
               setPopup(null);
             }}
           >

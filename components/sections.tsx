@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   ArrowLeft,
   ArrowRight,
+  Download,
   MapPin,
   Mail,
   CodeXml,
@@ -20,6 +21,7 @@ import {
   nav,
   profile,
   contacts,
+  cv,
   skills,
   projects,
   timeline,
@@ -31,7 +33,7 @@ import {
   type Text,
 } from "@/content";
 import { urlFor } from "@/routes";
-import { Blog, Clock } from "./interactive";
+import { Blog, Clock, HomeSections } from "./interactive";
 import { Portrait } from "./portrait";
 import { Logo } from "./header";
 
@@ -57,10 +59,12 @@ function Hero({ lang }: Props) {
               {profile.availability[lang]}
             </div>
             <h1>
-              {profile.firstName}
+              <span>{profile.firstName}</span>
               <br />
-              {profile.lastName}
-              <em>.</em>
+              <span>
+                {profile.lastName}
+                <em>.</em>
+              </span>
             </h1>
             <p className="slogan">
               {profile.headline.map((word, i) => (
@@ -132,13 +136,18 @@ export function Home({ lang }: Props) {
   return (
     <>
       <Hero lang={lang} />
-      <div className="wrap">
+      <HomeSections>
         <section className="block bento" id="about">
           <div className="bio">
             <Heading>{nav.about[lang]}</Heading>
             {profile.about.map((p, i) => (
               <p key={i}>{p[lang]}</p>
             ))}
+            <a className="pill cv" href={cv.file[lang]} download>
+              <Download size={18} aria-hidden="true" />
+              {cv.download[lang]}
+              <span>PDF</span>
+            </a>
           </div>
           <div className="skills card">
             <h3>{labels.skills[lang]}</h3>
@@ -182,13 +191,14 @@ export function Home({ lang }: Props) {
         <section className="block bento" id="activity">
           <Heading>{labels.activity[lang]}</Heading>
           <ol className="timeline">
-            {timeline.map(({ title, detail, date }, i) => (
+            {timeline.map(({ title, detail, date, description }, i) => (
               <li key={i}>
                 {date && (
                   <small>{typeof date === "string" ? date : date[lang]}</small>
                 )}
                 <h3>{title[lang]}</h3>
                 {detail && <p>{detail[lang]}</p>}
+                {description && <p>{description[lang]}</p>}
               </li>
             ))}
           </ol>
@@ -242,7 +252,7 @@ export function Home({ lang }: Props) {
             <p className="notice">{labels.emptyContact[lang]}</p>
           )}
         </section>
-      </div>
+      </HomeSections>
     </>
   );
 }

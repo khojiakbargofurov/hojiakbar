@@ -1,6 +1,23 @@
 import Image from "next/image";
 import { profile, type Language } from "@/content";
 
+function Orbit({ arc }: { arc: string }) {
+  return (
+    <g className="orbit" fill="none" stroke="currentColor">
+      <path d={arc} opacity=".48" />
+      <path
+        className="orbit-dot"
+        d={arc}
+        pathLength="100"
+        strokeDasharray="0 200"
+        strokeLinecap="round"
+        strokeWidth="8"
+        opacity="0"
+      />
+    </g>
+  );
+}
+
 export function Portrait({ lang }: { lang: Language }) {
   const fitted = profile.portrait === "/images/hojiakbar-studio.webp";
   return (
@@ -17,11 +34,7 @@ export function Portrait({ lang }: { lang: Language }) {
         </defs>
         <g fill="none" stroke="currentColor">
           <circle cx="355" cy="337" r="269" opacity=".31" />
-          <path
-            d="M18 537A363 112 -23 0 1 686 253"
-            stroke="var(--accent)"
-            opacity=".46"
-          />
+          <Orbit arc="M18 537A363 112 -23 0 1 686 253" />
           <circle
             cx="355"
             cy="337"
@@ -55,14 +68,14 @@ export function Portrait({ lang }: { lang: Language }) {
         />
       </div>
       <svg viewBox="0 0 700 700" className="diagram front" aria-hidden="true">
-        <path
-          d="M686 253A363 112 -23 0 1 18 537"
-          fill="none"
-          stroke="currentColor"
-          opacity=".48"
-          strokeWidth="1"
+        <Orbit arc="M686 253A363 112 -23 0 1 18 537" />
+        <circle
+          className="orbit-stop"
+          cx="686"
+          cy="253"
+          r="4"
+          fill="currentColor"
         />
-        <circle cx="686" cy="253" r="4" fill="var(--accent)" />
       </svg>
       <div className="signature" aria-hidden="true">
         {profile.signature}
