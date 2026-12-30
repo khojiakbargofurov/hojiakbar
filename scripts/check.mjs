@@ -2,7 +2,7 @@ import { chromium } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 import assert from "node:assert/strict";
 import { mkdir, readFile } from "node:fs/promises";
-import { cv, extraMotion, languages } from "../content.ts";
+import { cv, extraMotion, languages, profile } from "../content.ts";
 
 const url = process.env.TEST_URL || "http://localhost:3000";
 const canonicalOrigin = "https://hojiakbargofurov.uz";
@@ -267,6 +267,17 @@ try {
       }
       if (path === "/de") await capture(width + "-de");
       if (!slug || slug === "/") {
+        const schema = JSON.parse(
+          await page.locator('script[type="application/ld+json"]').textContent(),
+        );
+        assert.equal(schema["@type"], "ProfilePage");
+        assert.equal(schema.url, canonicalOrigin + path);
+        assert.equal(schema.inLanguage, lang);
+        assert.equal(schema.mainEntity["@type"], "Person");
+        assert.equal(schema.mainEntity["@id"], canonicalOrigin + "/#person");
+        assert.equal(schema.mainEntity.name, cv.name.uz);
+        assert.ok(schema.mainEntity.alternateName.includes(cv.name.en));
+        assert.equal(schema.mainEntity.jobTitle, profile.role[lang]);
         const button = page.locator("#about a[download]");
         assert.equal(await button.getAttribute("href"), cv.file[lang]);
         assert.ok((await button.textContent()).includes(cv.download[lang]));

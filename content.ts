@@ -15,6 +15,7 @@ const aiLabel = t("AI", "AI", "KI");
 export const profile = {
   firstName: "Hojiakbar",
   lastName: "G‘ofurov",
+  alternateNames: ["Hojiakbar Gofurov", "Khojiakbar Gofurov"],
   portrait: "/images/hojiakbar-studio.webp",
   portraitAlt: t(
     "Hojiakbar G‘ofurov portreti",

@@ -1,8 +1,38 @@
 import { type Metadata } from "next";
 import { notFound } from "next/navigation";
 import { base, route, slugs, urlFor, type Params } from "@/routes";
-import { languages, languageSettings, profile } from "@/content";
+import { contacts, languages, languageSettings, profile, type Language } from "@/content";
 import { Home, CaseStudy, Article, Footer } from "@/components/sections";
+
+const name = `${profile.firstName} ${profile.lastName}`;
+
+function ProfileSchema({ lang }: { lang: Language }) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: new URL(urlFor(lang), base).href,
+    inLanguage: lang,
+    mainEntity: {
+      "@type": "Person",
+      "@id": new URL("/#person", base).href,
+      name,
+      alternateName: profile.alternateNames,
+      url: base.href,
+      image: new URL(profile.portrait, base).href,
+      jobTitle: profile.role[lang],
+      description: profile.intro[lang],
+      sameAs: [contacts.LinkedIn, contacts.GitHub, contacts.Instagram, contacts.Telegram],
+    },
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+      }}
+    />
+  );
+}
 
 export function generateStaticParams() {
   return languages.flatMap((l) =>
@@ -11,7 +41,6 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { lang, slug, project, post } = route((await params).path);
-  const name = profile.firstName + " " + profile.lastName;
   const title = project
     ? project.name + " — " + name
     : post
@@ -53,7 +82,10 @@ export default async function Page({ params }: Params) {
       ) : post ? (
         <Article post={post} lang={lang} />
       ) : (
-        <Home lang={lang} />
+        <>
+          <ProfileSchema lang={lang} />
+          <Home lang={lang} />
+        </>
       )}
       <Footer lang={lang} />
     </>
