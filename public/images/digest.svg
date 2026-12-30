@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="764" height="508" viewBox="0 0 764 508">
+<defs>
+ <linearGradient id="bg" x2="0.5" y2="1"><stop stop-color="#ffb942"/><stop offset="1" stop-color="#ff702e"/></linearGradient>
+ <linearGradient id="paper" x2=".8" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#ffe4c5"/></linearGradient>
+ <filter id="shadow" x="-60%" width="220%" y="-60%" height="240%"><feGaussianBlur stdDeviation="20"/></filter>
+</defs>
+<path fill="url(#bg)" d="M0 0h764v508H0z"/>
+<ellipse filter="url(#shadow)" cx="384" cy="405" rx="179" ry="23" fill="#9b3010" opacity=".6"/>
+<g transform="rotate(-13 382 254) translate(193 89) skewX(-7)">
+ <rect width="386" height="300" x="17" y="20" rx="17" fill="#be6b40"/>
+ <rect width="386" height="300" x="13" y="15" rx="17" fill="#ffe3bf"/>
+ <rect width="386" height="300" x="7" y="9" rx="17" fill="#cf8756"/>
+ <rect width="386" height="300" rx="17" fill="url(#paper)"/>
+ <text x="27" y="89" font-family="Georgia,serif" font-size="63" letter-spacing="-4" font-weight="bold" fill="#201a16">Ziyo Digest</text>
+ <path stroke="#28221f" stroke-width="4" d="M30 112H356M30 120H356"/>
+ <g stroke="#443b33" stroke-width="9"><path d="M30 150h151m-151 24h151m-151 24h151m-151 24h151m-151 24h151m-151 24h73"/></g>
+ <rect x="202" y="145" width="154" height="130" rx="3" fill="#fc7136"/>
+ <g stroke="#191815" fill="none" stroke-width="4" transform="rotate(22 279 210)"><circle cx="279" cy="210" r="49"/><ellipse cx="279" cy="210" rx="24" ry="49"/><path d="M230 210h98m-90-26h82m-82 52h82"/></g>
+</g></svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="764" height="508" viewBox="0 0 764 508">
+  <defs>
+    <linearGradient id="yellow" x2=".65" y2="1"><stop stop-color="#fff2b7"/><stop offset="1" stop-color="#ffc23e"/></linearGradient>
+    <linearGradient id="paper" x2=".68" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#fff3e2"/></linearGradient>
+    <linearGradient id="side" x2="1" y2=".1"><stop stop-color="#736c67"/><stop offset=".1" stop-color="#37333a"/><stop offset="1" stop-color="#1e1b26"/></linearGradient>
+    <linearGradient id="clip" x2=".2" y2="1"><stop stop-color="#9b9ca9"/><stop offset=".24" stop-color="#fff"/><stop offset=".72" stop-color="#d7d7e0"/><stop offset="1" stop-color="#acacbc"/></linearGradient>
+    <radialGradient id="shine" cx=".3" cy=".13" r=".89"><stop stop-color="#fff" stop-opacity=".46"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#622315" stop-opacity=".32"/></radialGradient>
+    <filter id="blur" x="-50%" y="-60%" width="200%" height="220%"><feGaussianBlur stdDeviation="19"/></filter>
+    <filter id="small" x="-50%" y="-60%" width="200%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+    <clipPath id="disk"><circle r="98"/></clipPath>
+  </defs>
+  <rect width="764" height="508" fill="url(#yellow)"/>
+  <ellipse cx="392" cy="438" rx="184" ry="23" fill="#945422" opacity=".4" filter="url(#blur)"/>
+  <g transform="translate(345 250) rotate(-13) skewX(-6)">
+    <rect x="-132" y="-168" rx="27" width="278" height="355" fill="#181623"/>
+    <rect x="-140" y="-177" rx="27" width="278" height="355" fill="url(#side)" stroke="#ffffff" stroke-opacity=".5" stroke-width="2"/>
+    <rect x="-120" y="-154" rx="12" width="240" height="312" fill="#d8c7b5"/>
+    <rect x="-120" y="-158" rx="12" width="240" height="310" fill="url(#paper)"/>
+    <rect x="-65" y="-168" rx="11" width="134" height="39" fill="#4c3946" filter="url(#small)" opacity=".53"/>
+    <rect x="-67" y="-179" rx="11" width="134" height="42" fill="url(#clip)" stroke="#ffffff" stroke-width="1.5"/>
+    <path d="M-38 -157H38" stroke="#696779" stroke-width="7" stroke-linecap="round"/>
+    <g fill="none" stroke="#c1bdc0" stroke-width="6">
+      <rect x="-91" y="-91" width="32" height="32" rx="7"/>
+      <rect x="-91" y="-29" width="32" height="32" rx="7"/>
+      <rect x="-91" y="33" width="32" height="32" rx="7"/>
+      <rect x="-91" y="95" width="32" height="32" rx="7"/>
+    </g>
+    <path d="M-34 -75H88M-34 -13H52M-34 49H84M-34 111H50" stroke="#565462" stroke-linecap="round" stroke-width="14"/>
+    <path d="M-88 -80l13 12 27-32M-88 -18l13 12 27-32M-88 44l13 12 27-32" fill="none" stroke="#03a477" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(499 290) rotate(12)">
+    <circle cy="17" r="99" opacity=".45" fill="#764208" filter="url(#blur)"/>
+    <circle cy="6" r="100" fill="#e29200"/>
+    <g clip-path="url(#disk)">
+      <path fill="#1c1d24" d="M-100-100H100V100H-100z"/>
+      <path fill="#f12d32" d="M-100-33H100V100H-100z"/>
+      <path fill="#ffce18" d="M-100 33H100V100H-100z"/>
+      <circle r="98" fill="url(#shine)"/>
+    </g>
+    <circle r="98" stroke="#fff" stroke-opacity=".38" stroke-width="2" fill="none"/>
+  </g>
+</svg>
