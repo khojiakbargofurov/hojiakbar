@@ -30,9 +30,12 @@ import {
   type Project,
   type Language,
   type Post,
+  type PostSummary,
   type Text,
 } from "@/content";
 import { urlFor } from "@/routes";
+import { storyContent } from "@/lib/story";
+import { Story } from "./story";
 import { Blog, Clock, HomeSections } from "./interactive";
 import { Portrait } from "./portrait";
 import { Logo } from "./header";
@@ -132,7 +135,7 @@ function Preview({
     </div>
   );
 }
-export function Home({ lang }: Props) {
+export function Home({ lang, posts }: Props & { posts: PostSummary[] }) {
   return (
     <>
       <Hero lang={lang} />
@@ -222,7 +225,7 @@ export function Home({ lang }: Props) {
         </section>
         <section id="blog" className="block">
           <Heading>{nav.blog[lang]}</Heading>
-          <Blog lang={lang} />
+          <Blog lang={lang} posts={posts} />
         </section>
         <section className="block contact" id="contact">
           <Heading>{profile.invitation[lang]}</Heading>
@@ -330,15 +333,13 @@ export function CaseStudy({ lang, project: p }: Props & { project: Project }) {
 export function Article({ lang, post }: Props & { post: Post }) {
   return (
     <article className="wrap study article">
-      <Link className="back" href={urlFor(lang) + "#blog"}>
+      <Link className="back" href={urlFor(lang, "/blog")}>
         <ArrowLeft size={18} />
         Blog
       </Link>
       <h4>{topics[post.topic][lang]}</h4>
-      <h1>{post.title[lang]}</h1>
-      {post.paragraphs.map((p, i) => (
-        <p key={i}>{p[lang]}</p>
-      ))}
+      <h1>{post.title}</h1>
+      <Story doc={storyContent(post)} />
     </article>
   );
 }

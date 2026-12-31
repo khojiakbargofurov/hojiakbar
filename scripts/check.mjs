@@ -2,11 +2,13 @@ import { chromium } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 import assert from "node:assert/strict";
 import { mkdir, readFile } from "node:fs/promises";
+import sharp from "sharp";
 import { cv, extraMotion, languages, profile } from "../content.ts";
 
 const url = process.env.TEST_URL || "http://localhost:3000";
 const canonicalOrigin = "https://hojiakbargofurov.uz";
-await mkdir("screenshots", { recursive: true });
+const screenshots = process.env.SCREENSHOT_DIR || "screenshots";
+await mkdir(screenshots, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const errors = [];
 try {
@@ -55,7 +57,7 @@ try {
     );
     await page.mouse.move(0, 0);
     await page.waitForTimeout(600);
-    await page.screenshot({ path: "screenshots/" + name + ".png", fullPage });
+    await page.screenshot({ path: screenshots + "/" + name + ".png", fullPage });
   }
   const click = (s) => page.locator(s).first().click();
   const theme = () => click(".theme");
@@ -126,6 +128,12 @@ try {
   assert.ok(paths.includes("/de/projects/prufung"));
   assert.ok(paths.includes("/de"));
   const robots = await (await context.request.get("/robots.txt")).text();
+  for (const lang of languages) {
+    const response = await context.request.get("/images/share-" + lang + ".jpg");
+    assert.equal(response.status(), 200);
+    const { width, height, format } = await sharp(await response.body()).metadata();
+    assert.deepEqual([width, height, format], [1200, 630, "jpeg"]);
+  }
   assert.ok(robots.split(/\r?\n/).includes(`Sitemap: ${canonicalOrigin}/sitemap.xml`));
   await checkEffects();
   for (const [width, height] of [
@@ -235,7 +243,7 @@ try {
     await page.mouse.move(0, 0);
     await page
       .locator("#contact")
-      .screenshot({ path: "screenshots/" + width + "-contact.png" });
+      .screenshot({ path: screenshots + "/" + width + "-contact.png" });
     for (const path of paths) {
       await visit(path);
       await checkSize();
@@ -258,15 +266,21 @@ try {
         assert.equal(new URL(href).href, canonicalOrigin + path);
       }
       for (const language of languages) {
-        const alternate = await page
-          .locator(`link[hreflang="${language}"]`)
-          .getAttribute("href");
+        const alternate = page.locator(`link[hreflang="${language}"]`);
         const prefix = language === "uz" ? "" : "/" + language;
         const target = prefix + (slug === "/" ? "" : slug) || "/";
-        assert.equal(new URL(alternate).href, canonicalOrigin + target);
+        if (slug.startsWith("/blog/") && !paths.includes(target)) {
+          assert.equal(await alternate.count(), 0);
+        } else {
+          assert.equal(new URL(await alternate.getAttribute("href")).href, canonicalOrigin + target);
+        }
       }
       if (path === "/de") await capture(width + "-de");
       if (!slug || slug === "/") {
+        for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+          assert.equal(await page.locator(selector).getAttribute("content"),
+            canonicalOrigin + "/images/share-" + lang + ".jpg");
+        }
         const schema = JSON.parse(
           await page.locator('script[type="application/ld+json"]').textContent(),
         );

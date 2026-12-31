@@ -1,0 +1,105 @@
+.story {
+  font:
+    22px/1.6 Georgia,
+    "Times New Roman",
+    serif;
+  overflow-wrap: anywhere;
+  color: var(--fg, #212425);
+}
+.story p,
+.story li,
+.story blockquote {
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  margin: 0;
+  text-wrap: wrap;
+}
+.story p:empty {
+  min-height: 1em;
+}
+.story p {
+  white-space: pre-wrap;
+}
+.story h2,
+.story h3 {
+  margin: 0;
+  color: inherit;
+  font:
+    720 1.42em/1.23 "Inter Variable",
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+.story h3 {
+  font-size: 1.15em;
+}
+.story ul,
+.story ol {
+  padding-left: 1.45em;
+  margin: 0;
+  list-style: revert;
+}
+.story li + li {
+  margin-top: 0.25em;
+}
+.story blockquote {
+  border-left: 3px solid currentColor;
+  padding-left: 1em;
+  font-style: italic;
+}
+.story hr {
+  margin: 2em auto;
+  width: 20%;
+  border: 0;
+  border-top: 1px solid currentColor;
+  opacity: 0.42;
+}
+.story img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+.story em {
+  color: inherit;
+  font-style: italic;
+}
+.story a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.story pre,
+.story code {
+  font:
+    0.85em/1.6 ui-monospace,
+    monospace;
+  background: #898b9320;
+  border-radius: 5px;
+  padding: 0.12em 0.24em;
+}
+.story pre {
+  overflow: auto;
+  padding: 1em;
+  margin: 0;
+}
+.story pre code {
+  font: inherit;
+  background: none;
+  padding: 0;
+}
+.story > * + *,
+.story blockquote > * + * {
+  margin-top: 0.85em;
+}
+.story > :is(h2, h3):not(:first-child) {
+  margin-top: 1.25em;
+}
+.story :is(h2, h3) + p {
+  margin-top: 0.5em;
+}
+@media (max-width: 640px) {
+  .story {
+    font-size: 20px;
+  }
+}

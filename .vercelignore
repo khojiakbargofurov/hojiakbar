@@ -1,0 +1,9 @@
+.local-blog/
+.env*
+originals/
+
+test-results/
+screenshots/
+artwork/
+*.tsbuildinfo
+next-env.d.ts

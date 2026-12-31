@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen } from "lucide-react";
-import { topics, posts, labels, profile, type Language } from "@/content";
+import { topics, type PostSummary, labels, profile, type Language } from "@/content";
 import { urlFor } from "@/routes";
 import { attachPointerEffects } from "./effects";
 
@@ -66,7 +66,7 @@ export function Clock() {
   return <time>{time}</time>;
 }
 
-export function Blog({ lang }: { lang: Language }) {
+export function Blog({ lang, posts }: { lang: Language; posts: PostSummary[] }) {
   const [topic, setTopic] = useState("all");
   const list = posts.filter((p) => topic === "all" || p.topic === topic);
   return (
@@ -92,9 +92,9 @@ export function Blog({ lang }: { lang: Language }) {
             >
               <span>{topics[p.topic][lang]}</span>
               <h3>
-                {p.title[lang]} <ArrowUpRight />
+                {p.title} <ArrowUpRight />
               </h3>
-              <p>{p.summary[lang]}</p>
+              <p>{p.summary}</p>
             </Link>
           ))
         ) : (

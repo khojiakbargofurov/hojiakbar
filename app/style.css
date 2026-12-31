@@ -765,6 +765,8 @@ h1 em {
 }
 .post {
   grid-column: span 3;
+  min-width: 0;
+  overflow-wrap: anywhere;
   gap: 12px;
 }
 .contact {
@@ -851,6 +853,10 @@ footer .logo {
 }
 .article {
   max-width: 780px;
+  overflow-wrap: anywhere;
+}
+.article .story {
+  margin-top: 32px;
 }
 @media (min-width: 1001px) and (max-width: 1230px) {
   .wrap {

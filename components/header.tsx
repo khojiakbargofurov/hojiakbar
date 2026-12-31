@@ -38,10 +38,12 @@ export function Header({
   lang,
   slug,
   section,
+  translations,
 }: {
   lang: Language;
   slug: string;
   section: string;
+  translations?: Language[];
 }) {
   const [popup, setPopup] = useState<"lang" | "nav" | null>(null);
   const [active, setActive] = useState(slug ? section : "home");
@@ -137,7 +139,7 @@ export function Header({
                   <a
                     key={l}
                     lang={l}
-                    href={urlFor(l, slug) + hash}
+                    href={translations && !translations.includes(l) ? urlFor(l, "/blog") : urlFor(l, slug) + hash}
                     onClick={() => setPopup(null)}
                   >
                     {languageSettings[l].name}

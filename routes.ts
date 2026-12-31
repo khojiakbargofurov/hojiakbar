@@ -1,11 +1,11 @@
-import { languages, posts, projects, type Language } from "@/content";
+import { languages, projects, type Language } from "@/content";
 export { base } from "./site.mjs";
 export const urlFor = (lang: Language, slug = "") =>
   (lang === "uz" ? "" : "/" + lang) + slug || "/";
 export const slugs = [
   "",
+  "/blog",
   ...projects.map((p) => "/projects/" + p.slug),
-  ...posts.map((p) => "/blog/" + p.slug),
 ];
 export type Params = { params: Promise<{ path?: string[] }> };
 export function route(path: string[] = []) {
@@ -13,6 +13,5 @@ export function route(path: string[] = []) {
   const parts = lang === "uz" ? path : path.slice(1);
   const slug = parts.length ? "/" + parts.join("/") : "";
   const project = projects.find((p) => slug === "/projects/" + p.slug);
-  const post = posts.find((p) => slug === "/blog/" + p.slug);
-  return { lang, slug, project, post };
+  return { lang, slug, project };
 }

@@ -2,7 +2,7 @@
 
 Hojiakbar G‘ofurovning shaxsiy portfoliosi.
 
-Next.js App Router, TypeScript va oddiy CSS. Shriftlar lokal paketlardan yuklanadi. Sayt bazasiz ishlaydi. Uchala tildagi sahifalar build paytida tayyorlanadi.
+Next.js App Router, TypeScript va oddiy CSS. Shriftlar lokal paketlardan yuklanadi. Uchala tildagi bosh sahifalar va loyihalar build paytida tayyorlanadi. Blog lokal JSON faylda yoki yopiq Vercel Blob omborida saqlanadi.
 
 ## Lokal ishga tushirish
 
@@ -36,7 +36,7 @@ Bu buyruqlar saytni internetga joylamaydi.
 | `projects` | Kartalar, loyiha sahifalari, havolalar va muqovalar |
 | `timeline` | Faoliyat, musobaqalar yoki o‘quvchi loyihalari |
 | `certificates` | Sertifikat nomi. Tashkilot va sana ixtiyoriy. |
-| `topics`, `posts` | Blog filtrlari va chop etiladigan maqolalar |
+| `topics` | Blog mavzulari va uch tildagi filtr nomlari |
 | `contacts` | Telegram, Instagram, LinkedIn, GitHub va email |
 | `cv`, `jobs`, `education` | Uch tildagi CV, ish tajribasi va ta’lim davrlari |
 
@@ -48,7 +48,7 @@ Matn yoki kontaktlarni o‘zgartirgach, Node.js 24 va Google Chrome o‘rnatilga
 
 ### Portretni yangilash
 
-Bosh sahifa va Open Graph uchun `public/images/hojiakbar-studio.webp` ishlatiladi. Bu Hojiakbar yuborgan fotosurat asosida ImageGen bilan tayyorlangan qora-oq portret. Asl surat `originals/hojiakbar.jpg` manzilida lokal saqlanadi va ommaviy fayllarga kirmaydi.
+Bosh sahifa va ulashish rasmlarini yaratish uchun `public/images/hojiakbar-studio.webp` ishlatiladi. Bu Hojiakbar yuborgan fotosurat asosida ImageGen bilan tayyorlangan qora-oq portret. Asl surat `originals/hojiakbar.jpg` manzilida lokal saqlanadi va ommaviy fayllarga kirmaydi.
 
 1. Yangi kvadrat suratni `public/images/` papkasiga boshqa nom bilan joylang.
 2. `content.ts` faylida `profile.portrait` va `profile.portraitAlt` qiymatlarini yangilang.
@@ -70,22 +70,23 @@ Dekorativ yozuv shrift bilan terilgan. Loyiha muqovalari mavzuga oid illyustrats
 
 ### Blog
 
-`posts` hozir bo‘sh. Tayyor maqolangiz bo‘lganda quyidagi tuzilmani o‘z matnlaringiz bilan to‘ldiring. Ro‘yxatdagi har bir yozuv ochiq e’lon qilinadi. Qoralamalarni bu yerga kiritmang.
+Lokal blogni birinchi marta sozlash uchun loyiha papkasida `npm run blog:setup` buyrug‘ini bajaring. U `.env.local` fayliga lokal rejim, kalit xeshi va sessiya sirini qo‘shadi. Mavjud blog sozlamalari o‘zgarmaydi. Serverni qayta ishga tushiring. [Admin panelga](http://localhost:3000/admin) kirish uchun `.local-blog/admin-key.txt` ichidagi kalitni ishlating.
 
-```ts
-{
-  slug: "maqola-manzili",
-  topic: "coding",
-  title: t("Sarlavha", "Title", "Titel"),
-  summary: t("Qisqa mazmun", "Summary", "Zusammenfassung"),
-  paragraphs: [
-    t("Birinchi xatboshi", "First paragraph", "Erster Absatz"),
-    t("Ikkinchi xatboshi", "Second paragraph", "Zweiter Absatz"),
-  ],
-}
-```
+1. [Yangi maqola](http://localhost:3000/admin?edit=new) sahifasida sarlavha yozing. Enter matnga o‘tkazadi. Muallif yonidan til va mavzuni tanlang.
+2. Matnni belgilang. Ochilgan menyuda qalin yoki kursiv yozuv, havola, ikki xil sarlavha, iqtibos va kod bor. Rasm, ro‘yxat yoki ajratuvchi chiziq uchun satr yonidagi «+» tugmasini bosing. JPG, PNG yoki WebP rasmini nusxalab qo‘yish ham mumkin. Muharrir rasmni kichraytirib maqola bilan saqlaydi. Format va rasmlarni qo‘shib hisoblaganda maqola hajmi 850 000 baytgacha, matn 60 000 belgigacha bo‘lishi mumkin.
+3. Yangi maqola manzili sarlavhadan, qisqa mazmuni matn boshidan olinadi. «Maqola sozlamalari» orqali ikkalasini ham o‘zgartirishingiz mumkin. Tarjimalar uchun boshqa tilni va bir xil manzilni tanlang.
+4. Ko‘z belgisini bosib maqolani oldindan ko‘ring. «Qoralama» yoki Ctrl/Cmd + S yangi maqolani qoralama sifatida saqlaydi. «Chop etish» maqolani blogga chiqaradi. Nashr qilingan maqolada «Yangilash» tugmasini ishlating.
+5. Sozlamalardagi «Nashrdan olish» maqolani qoralamaga qaytaradi. O‘chirish uchun alohida tasdiq kerak.
 
-Mavzu kalitlari `ai`, `coding`, `robotics` va `growth`. Kartalar, filtrlar, maqola sahifalari va sitemap avtomatik yangilanadi.
+`BLOG_LOCAL=1` rejimida maqolalar faqat shu kompyuterda `.local-blog/articles.json` fayliga yoziladi. Bu rejim bitta lokal server uchun mo‘ljallangan. Lokal maqolalar avtomatik ravishda internetga chiqmaydi. `.local-blog` va `.env.local` fayllarini ulashmang. Muhim maqolalarning alohida zaxira nusxasini olib boring.
+
+Vercel uchun alohida yopiq Blob ombori (`BLOB_STORE_ID` va OIDC yoki `BLOB_READ_WRITE_TOKEN`), `ADMIN_KEY_HASH` (tasodifiy kirish kalitining SHA-256 xeshi, 64 ta kichik hex belgi) va `ADMIN_SESSION_SECRET` (kamida 32 ta tasodifiy belgi) kerak. Sessiya 4 soat amal qiladi. Ochiq sahifalarda Vercel Analytics faqat Production muhitida yuklanadi.
+
+`npm run build` dan so‘ng `npm run test:blog` alohida vaqtinchalik nusxada admin panelni, qoralama maxfiyligini, tarjimalarni va sitemap yangilanishini Chrome orqali sinaydi.
+
+### Havolani ulashish
+
+Portret, ism, kasb yoki domen o‘zgarsa, Chrome o‘rnatilgan kompyuterda `npm run share` ni bajaring. [scripts/share.mjs](./scripts/share.mjs) uch tilda 1200 × 630 o‘lchamli `public/images/share-*.jpg` rasmlarini yaratadi. Bosh sahifa va maqolalarda shu rasmlar, WebP muqovasi bor loyihalarda esa loyiha rasmi ishlatiladi.
 
 ## Animatsiyalarni solishtirish
 

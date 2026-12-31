@@ -4,10 +4,13 @@
   "description": "",
   "scripts": {
     "test": "node scripts/check.mjs",
+    "blog:setup": "node scripts/setup-blog.mjs",
+    "test:blog": "node scripts/check-blog.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "cv": "node scripts/cv.mjs"
+    "cv": "node scripts/cv.mjs",
+    "share": "node scripts/share.mjs"
   },
   "keywords": [],
   "author": "",
@@ -17,10 +20,22 @@
     "@fontsource-variable/inter": "^6.0.1",
     "@fontsource-variable/manrope": "^6.0.0",
     "@fontsource/mrs-saint-delafield": "^6.0.0",
+    "@tiptap/core": "^3.35.3",
+    "@tiptap/extension-bubble-menu": "^3.35.3",
+    "@tiptap/extension-image": "^3.35.3",
+    "@tiptap/extension-placeholder": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/react": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/blob": "^3.0.1",
+    "@vercel/functions": "^4.0.9",
+    "iron-session": "^9.1.1",
     "lucide-react": "^1.96.0",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
     "sharp": "^0.35.6"
   },
   "devDependencies": {

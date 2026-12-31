@@ -555,10 +555,16 @@ export const topics = {
   ),
 };
 export type Post = {
+  id: string;
+  lang: Language;
   slug: string;
   topic: keyof typeof topics;
-  title: Text;
-  summary: Text;
-  paragraphs: Text[];
+  title: string;
+  summary: string;
+  body: string;
+  format?: "rich";
+  autoSummary?: boolean;
+  published: boolean;
+  updated: string;
 };
-export const posts: Post[] = [];
+export type PostSummary = Pick<Post, "title" | "summary" | "slug" | "topic">;
