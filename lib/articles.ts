@@ -101,7 +101,8 @@ export const published = cache(async () => {
 export async function summaries(lang: Language) {
   return (await published())
     .filter((p) => p.lang === lang)
-    .map(({ title, slug, summary, topic }) => ({
+    .map(({ id, title, slug, summary, topic }) => ({
+      id,
       title,
       slug,
       summary,

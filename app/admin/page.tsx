@@ -1,4 +1,5 @@
 import { local, readArticles } from "@/lib/articles";
+import { readViews } from "@/lib/views";
 import { base } from "@/site.mjs";
 import { adminPath, ready, session } from "./session";
 import { login, logout } from "./actions";
@@ -56,6 +57,7 @@ export default async function Admin({ searchParams }: { searchParams: Query }) {
       </main>
     );
   }
+  const counts = articles.length ? await readViews().catch(() => null) : null;
   return (
     <main className="workspace">
       <header>
@@ -76,7 +78,20 @@ export default async function Admin({ searchParams }: { searchParams: Query }) {
       )}
       <ArticleList
         portfolio={portfolio}
-        articles={articles.map(({ body, ...item }) => item)}
+        articles={articles.map(
+          ({ id, title, lang, slug, topic, published, updated }) => ({
+            id,
+            title,
+            lang,
+            slug,
+            topic,
+            published,
+            date: new Date(updated).toLocaleDateString("uz-UZ", {
+              timeZone: "Asia/Tashkent",
+            }),
+            views: counts ? (counts[id] ?? 0).toLocaleString("uz") : undefined,
+          }),
+        )}
         done={done}
       />
     </main>

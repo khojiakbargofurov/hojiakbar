@@ -110,6 +110,7 @@ export const labels = {
   ),
   certificates: t("Sertifikatlar", "Certifications", "Zertifikate"),
   all: t("Barchasi", "All", "Alle"),
+  views: t("Ko‘rishlar", "Views", "Aufrufe"),
   empty: t(
     "Hozircha maqola chop etilmagan.",
     "No articles have been published yet.",
@@ -567,4 +568,4 @@ export type Post = {
   published: boolean;
   updated: string;
 };
-export type PostSummary = Pick<Post, "title" | "summary" | "slug" | "topic">;
+export type PostSummary = Pick<Post, "id" | "title" | "summary" | "slug" | "topic">;

@@ -76,6 +76,9 @@ try {
     page.getByRole("link", { name: "Yangi maqola" }).click();
   const status = (text) => expect(page.getByRole("status")).toHaveText(text);
   const html = async (path) => (await context.request.get(path)).text();
+  const counts = async () => (await context.request.get("/api/views")).json();
+  const record = (id) =>
+    context.request.post("/api/views", { headers: { "X-Article-Id": id } });
   const checkScreen = async () => {
     assert.ok(
       await page.evaluate(
@@ -160,6 +163,11 @@ try {
   await click("Qoralama saqlash");
   await status("Qoralama saqlandi.");
   await checkScreen();
+  const postId = new URL(await page.locator(".list h2 a").evaluate((a) => a.href))
+    .searchParams.get("edit");
+  assert.ok(postId);
+  assert.equal((await record(postId)).status(), 404);
+  assert.deepEqual(await counts(), {});
   for (const path of ["/", "/sitemap.xml", article]) {
     assert.doesNotMatch(
       await html(path),
@@ -182,7 +190,27 @@ try {
   assert.match(await html("/blog"), /Maqola mazmuni/);
   assert.doesNotMatch(await html("/en"), /Maqola mazmuni/);
   const reader = await context.newPage();
+  await reader.goto("/blog");
+  await expect(reader.locator(".post .view-count")).toHaveText("0");
+  await html(article);
+  assert.deepEqual(await counts(), { [postId]: 0 });
+  await reader.locator(".post").click();
+  await expect(reader.locator(".article .view-count")).toHaveText("1");
+  await reader.locator(".article .back").click();
+  await expect(reader.locator(".post .view-count")).toHaveText("1");
   await reader.goto(article);
+  await expect(reader.locator(".article .view-count")).toHaveText("1");
+  await reader.reload();
+  await expect(reader.locator(".article .view-count")).toHaveText("1");
+  const other = await browser.newPage({ baseURL });
+  await other.goto(article);
+  await expect(other.locator(".article .view-count")).toHaveText("2");
+  await other.goto("/");
+  await other.locator(".post").scrollIntoViewIfNeeded();
+  await expect(other.locator(".post .view-count")).toHaveText("2");
+  await other.close();
+  await page.reload();
+  await expect(page.locator(".list article")).toContainText("2 ta ko‘rish");
   await expect(reader.locator(".article strong")).toHaveCount(1);
   await expect(reader.locator(".article img")).toBeVisible();
   await expect(reader.locator(".story a")).toHaveAttribute(
@@ -210,22 +238,42 @@ try {
   await status("Maqola chop etildi.");
   assert.match(await html("/en"), /Translation/);
   await reader.reload();
+  await expect(reader.locator(".article .view-count")).toHaveText("2");
   await expect(reader.locator("link[hreflang]")).toHaveCount(2);
   await reader.locator(".lang").click();
   await expect(reader.locator(".options [lang=en]")).toHaveAttribute(
     "href",
     "/en" + article,
   );
+  await reader.goto("/en" + article);
+  await expect(reader.locator(".article .view-count")).toHaveAttribute(
+    "aria-label", "Views: 1",
+  );
+  assert.equal((await counts())[postId], 2);
   await page.getByText("Tahrirlash").first().click();
   await click("Maqola sozlamalari");
   await click("Nashrdan olish");
   await status("Qoralama saqlandi.");
   assert.doesNotMatch(await html("/sitemap.xml"), /en\/blog\/ozbek-tili/);
+  assert.deepEqual(await counts(), { [postId]: 2 });
+  const simultaneous = await Promise.all(
+    Array.from({ length: 5 }, async () => {
+      const res = await fetch(baseURL + "/api/views", {
+        method: "POST",
+        headers: { "X-Article-Id": postId },
+      });
+      return (await res.json()).views;
+    }),
+  );
+  assert.deepEqual(simultaneous.sort((a, b) => a - b), [3, 4, 5, 6, 7]);
+  assert.deepEqual(await counts(), { [postId]: 7 });
   await page.getByText("Tahrirlash").last().click();
   await click("Maqola sozlamalari");
   await click("O‘chirish");
   await click("Ha, butunlay o‘chirish");
   await status("Maqola o‘chirildi.");
+  assert.equal((await record(postId)).status(), 404);
+  assert.deepEqual(await counts(), {});
   assert.doesNotMatch(await html(article), /Yopiq sinov matni/);
   assert.doesNotMatch(await html("/"), /Maqola mazmuni/);
   const expired = await context.newPage();
@@ -240,7 +288,7 @@ try {
   await expect(expired.locator('[name="title"]')).toHaveValue("Yangi matn");
   assert.deepEqual(errors, []);
   console.log(
-    "Admin login, draft privacy, preview, conflicts, translations, publishing, sitemap, deletion and logout OK",
+    "Admin login, draft privacy, preview, conflicts, translations, publishing, views, sitemap, deletion and logout OK",
   );
 } finally {
   await browser?.close();

@@ -9,7 +9,13 @@ export function ArticleList({
   done,
 }: {
   portfolio: string;
-  articles: Omit<Post, "body">[];
+  articles: (Pick<
+    Post,
+    "id" | "title" | "lang" | "slug" | "topic" | "published"
+  > & {
+    date: string;
+    views?: string;
+  })[];
   done?: string;
 }) {
   const [query, setQuery] = useState("");
@@ -55,10 +61,8 @@ export function ArticleList({
           <article key={p.id} className="row">
             <div>
               <small>
-                {p.lang.toUpperCase()} · {topics[p.topic].uz} ·{" "}
-                {new Date(p.updated).toLocaleDateString("uz-UZ", {
-                  timeZone: "Asia/Tashkent",
-                })}
+                {p.lang.toUpperCase()} · {topics[p.topic].uz} · {p.date}
+                {p.views !== undefined && ` · ${p.views} ta ko‘rish`}
               </small>
               <h2>
                 <a href={"?edit=" + p.id}>{p.title}</a>

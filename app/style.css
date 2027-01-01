@@ -769,6 +769,27 @@ h1 em {
   overflow-wrap: anywhere;
   gap: 12px;
 }
+.post-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.article .post-meta {
+  justify-content: flex-start;
+  margin-bottom: 10px;
+  font-weight: 650;
+}
+.view-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--sub);
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
 .contact {
   text-align: center;
   padding-block: 130px;

@@ -36,7 +36,7 @@ import {
 import { urlFor } from "@/routes";
 import { storyContent } from "@/lib/story";
 import { Story } from "./story";
-import { Blog, Clock, HomeSections } from "./interactive";
+import { ArticleViews, Blog, Clock, HomeSections } from "./interactive";
 import { Portrait } from "./portrait";
 import { Logo } from "./header";
 
@@ -337,7 +337,10 @@ export function Article({ lang, post }: Props & { post: Post }) {
         <ArrowLeft size={18} />
         Blog
       </Link>
-      <h4>{topics[post.topic][lang]}</h4>
+      <div className="post-meta">
+        <span>{topics[post.topic][lang]}</span>
+        <ArticleViews key={post.id} id={post.id} lang={lang} />
+      </div>
       <h1>{post.title}</h1>
       <Story doc={storyContent(post)} />
     </article>

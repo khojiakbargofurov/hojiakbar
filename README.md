@@ -82,7 +82,9 @@ Lokal blogni birinchi marta sozlash uchun loyiha papkasida `npm run blog:setup` 
 
 Vercel uchun alohida yopiq Blob ombori (`BLOB_STORE_ID` va OIDC yoki `BLOB_READ_WRITE_TOKEN`), `ADMIN_KEY_HASH` (tasodifiy kirish kalitining SHA-256 xeshi, 64 ta kichik hex belgi) va `ADMIN_SESSION_SECRET` (kamida 32 ta tasodifiy belgi) kerak. Sessiya 4 soat amal qiladi. Ochiq sahifalarda Vercel Analytics faqat Production muhitida yuklanadi.
 
-`npm run build` dan so‘ng `npm run test:blog` alohida vaqtinchalik nusxada admin panelni, qoralama maxfiyligini, tarjimalarni va sitemap yangilanishini Chrome orqali sinaydi.
+Ko‘rishlar soni bosh sahifa va blogdagi maqola kartalarida, maqolaning o‘zida va admin panelda ko‘rinadi. Chop etilgan maqola brauzerda ko‘ringanda hisoblagich ishlaydi. Bir brauzerda bir maqolani 30 daqiqa ichida qayta ochish cookie orqali bir marta hisoblanadi. Qoralama, muharrirdagi oldindan ko‘rish va havolani oldindan yuklash hisobga kirmaydi. Hisoblagich maqola ID raqamiga bog‘langan. Tarjimalar alohida sanaladi, manzil o‘zgarsa ham son saqlanadi. Natijalar lokal rejimda `.local-blog/views.json`, Vercel’da yopiq Blob omboridagi `blog/views.json` faylida saqlanadi.
+
+`npm run build` dan so‘ng `npm run test:blog` alohida vaqtinchalik nusxada admin panelni, qoralama maxfiyligini, ko‘rishlar hisobini, tarjimalarni va sitemap yangilanishini Chrome orqali sinaydi.
 
 ### Havolani ulashish
 
